@@ -1,8 +1,9 @@
 # Unfold studio
 
-A sneaker that unfolds into its own pattern pieces. Drag stickers from the
-library onto it, move, scale, turn and recolour them, pick the upper and sole
-colours, and fold it back up to see the print on the shoe.
+A sneaker, or a box, that unfolds into its own pattern pieces. Pick the model
+with the switch at the top of the panel, drag stickers from the library onto
+it, move, scale, turn and recolour them, pick its colours, and fold it back up
+to see the print on the model.
 
 **Try it: https://maholmbe.github.io/unfold/**
 

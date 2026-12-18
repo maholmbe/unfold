@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Unfold studio</title>
-<meta name="description" content="Design the print on a sneaker that unfolds into its own pattern pieces. Drag stickers on, recolour them, fold it back up.">
+<meta name="description" content="Design the print on a sneaker or a box that unfolds into its own pattern pieces. Drag stickers on, recolour them, fold it back up.">
 <meta name="theme-color" content="#0b0c0f">
 <meta property="og:title" content="Unfold studio">
-<meta property="og:description" content="Design the print on a sneaker that unfolds into its own pattern pieces. Drag stickers on, recolour them, fold it back up.">
+<meta property="og:description" content="Design the print on a sneaker or a box that unfolds into its own pattern pieces. Drag stickers on, recolour them, fold it back up.">
 <meta property="og:image" content="https://maholmbe.github.io/unfold/card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 10l12-6 12 6-12 6z' fill='%23ffb547'/%3E%3Cpath d='M4 10v12l12 6V16z' fill='%23f25242'/%3E%3Cpath d='M28 10v12l-12 6V16z' fill='%2320306e'/%3E%3C/svg%3E">
@@ -19,7 +19,7 @@
 </style>
 </head>
 <body>
-<canvas id="studio" tabindex="0" aria-label="Unfold studio: a sneaker you can unfold into its pattern pieces and decorate. Drag stickers from the library onto it; space folds and unfolds."></canvas>
+<canvas id="studio" tabindex="0" aria-label="Unfold studio: a sneaker or a box you can unfold into its pattern pieces and decorate. Drag stickers from the library onto it; space folds and unfolds."></canvas>
 <p id="note">Unfolding…</p>
 <noscript>Unfold studio needs JavaScript.</noscript>
 <script src="rive/rive.js"></script>
@@ -37,7 +37,7 @@
   const studio = new Rive({
     src: "unfold.riv",
     canvas,
-    artboard: "Shoe",
+    artboard: "Studio",
     stateMachine: "Main",
     autoplay: true,
     enableGPUCanvas: true,
