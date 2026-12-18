@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unfold studio</title>
+<meta name="description" content="Design the print on a sneaker that unfolds into its own pattern pieces. Drag stickers on, recolour them, fold it back up.">
+<meta name="theme-color" content="#0b0c0f">
+<meta property="og:title" content="Unfold studio">
+<meta property="og:description" content="Design the print on a sneaker that unfolds into its own pattern pieces. Drag stickers on, recolour them, fold it back up.">
+<meta property="og:image" content="https://maholmbe.github.io/unfold/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 10l12-6 12 6-12 6z' fill='%23ffb547'/%3E%3Cpath d='M4 10v12l12 6V16z' fill='%23f25242'/%3E%3Cpath d='M28 10v12l-12 6V16z' fill='%2320306e'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0c0f; overflow: hidden; overscroll-behavior: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; -webkit-user-select: none; user-select: none; }
+  #note { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font: 16px/1.5 system-ui, sans-serif; color: #8a8b93; pointer-events: none; }
+  #note[hidden] { display: none; }
+</style>
+</head>
+<body>
+<canvas id="studio" tabindex="0" aria-label="Unfold studio: a sneaker you can unfold into its pattern pieces and decorate. Drag stickers from the library onto it; space folds and unfolds."></canvas>
+<p id="note">Unfolding…</p>
+<noscript>Unfold studio needs JavaScript.</noscript>
+<script src="rive/rive.js"></script>
+<script>
+(() => {
+  const note = document.getElementById("note");
+  const canvas = document.getElementById("studio");
+  const { Rive, RuntimeLoader, Layout, Fit } = window.rive;
+  RuntimeLoader.setWasmUrl("rive/rive.wasm");
+  RuntimeLoader.setWasmFallbackUrl("rive/rive_fallback.wasm");
+  RuntimeLoader.setWasmThreadsUrl("rive/rive_threads.wasm");
+
+  // full sharpness is wasted on the densest screens, and costs them frames
+  const fit = () => studio.resizeDrawingSurfaceToCanvas(Math.min(window.devicePixelRatio || 1, 2));
+  const studio = new Rive({
+    src: "unfold.riv",
+    canvas,
+    artboard: "Shoe",
+    stateMachine: "Main",
+    autoplay: true,
+    enableGPUCanvas: true,
+    dispatchPointerExit: true,
+    layout: new Layout({ fit: Fit.Layout }),
+    onLoad: () => {
+      fit();
+      note.hidden = true;
+      canvas.focus({ preventScroll: true });
+    },
+    onLoadError: () => { note.textContent = "Unfold studio could not start here. A recent Chrome, Edge, Firefox or Safari should run it."; },
+  });
+  window.addEventListener("resize", fit);
+  window.unfold = studio;
+})();
+</script>
+</body>
+</html>
